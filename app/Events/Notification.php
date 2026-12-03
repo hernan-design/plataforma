@@ -34,11 +34,11 @@ class Notification extends Event implements ShouldBroadcast
      */
     public function __construct(Array $data)
     {
-        // Default values
+        // Default values safely handling null auth in PHP 8.4
         $this->institution = RegistroSesion::getInstitution();
         $this->image = RegistroSesion::getInstitutionImg();
         $this->type = MDBNotificacion::getType('general');
-        $this->deliveredBy = Auth::user()->codigo_usuario;
+        $this->deliveredBy = Auth::user() ? Auth::user()->codigo_usuario : null;
         $this->isGlobal = false;
 
 		// Set parameters required

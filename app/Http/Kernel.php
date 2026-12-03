@@ -62,5 +62,6 @@ class Kernel extends HttpKernel
         'react' => \App\Http\Middleware\React::class,
         'pasos_compra' => \App\Http\Middleware\PasosCompra::class,
         'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
+        'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
     ];
 }

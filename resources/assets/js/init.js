@@ -818,7 +818,7 @@ var app = app || {};
                             $el.on('.focus.fndtn.tab click.fndtn.tab', '.tab-title > a', function (event) {
                                 var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
 
-                                if (!settingsTab.is_hover || Modernizr.touch) {
+                                if (!settingsTab || !settingsTab.is_hover || Modernizr.touch) {
                                     event.preventDefault();
                                     event.stopPropagation();
 
@@ -829,7 +829,7 @@ var app = app || {};
                             $el.on('mouseenter.fndtn.tab', '.tab-title > a', function (event) {
                                 var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
 
-                                if (settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+                                if (settingsTab && settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
                             });
                         }
                     }
